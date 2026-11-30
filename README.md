@@ -9,7 +9,7 @@
 
 ## 1. A base escolhida
 
-Utilizamos a base `loja_roupas.csv`, que contém 509 registros de vendas de uma loja de roupas no período de 1º de março a 20 de junho de 2025. A base foi escolhida porque traz informações completas sobre categoria, produto, valor, forma de pagamento, horário da venda e localização, permitindo analisar diferentes aspectos do negócio. Não há valores nulos e os dados foram consistentes após verificação.
+Utilizamos a base `loja_roupas.csv`, que contém 509 registros de vendas de uma loja de roupas no período de 1º de março a 20 de junho de 2025. A base foi escolhida porque traz informações sobre categoria, produto, valor, forma de pagamento, data e horário da venda, cadastro do cliente e estado, permitindo analisar diferentes aspectos do negócio.
 
 ---
 
@@ -17,77 +17,88 @@ Utilizamos a base `loja_roupas.csv`, que contém 509 registros de vendas de uma 
 
 | Pergunta | Por que isso importa? |
 |----------|----------------------|
-| Qual é o faturamento total e o ticket médio das vendas? | Avaliar o desempenho financeiro e o valor médio gasto por cliente. |
-| Quais categorias e produtos geram maior faturamento? | Identificar os itens mais importantes para a receita e priorizar estoque. |
-| Como o faturamento e a quantidade de vendas evoluem ao longo dos meses? | Detectar tendências sazonais e planejar promoções. |
-| Quais horários concentram o maior volume de vendas? | Organizar os horários de funcionários para melhorar o atendimento. |
-| Vendas de clientes cadastrados possuem ticket médio maior? | Verificar se vale a pena investir em programas de cadastro de clientes. |
+| 1. Quais categorias e produtos geram maior faturamento? | Saber quais itens não podem faltar no estoque e quais merecem mais destaque. |
+| 2. Como o faturamento e a quantidade de vendas evoluem ao longo dos meses? | Saber se as vendas estão crescendo ou caindo, para planejar promoções. |
+| 3. Vendas de clientes cadastrados têm ticket médio diferente das vendas de clientes não cadastrados? (teste de hipótese) | Saber se vale a pena investir em um programa de cadastro de clientes. |
 
 ---
 
 ## 3. Preparação dos dados
 
-- ✅ **Verificação:** A base possui 509 linhas e 11 colunas, sem valores nulos.
-- ✅ **Padronização:** Colunas de texto (categoria, produto, forma de pagamento, etc.) foram convertidas para letras maiúsculas para evitar duplicatas.
-- ✅ **Transformação:** Da coluna `data`, extraímos novas colunas: dia, mês, ano e horário, facilitando análises temporais.
-- ✅ **Arquivo tratado:** Os dados limpos foram salvos em `data/loja_roupas_tratado_limpo.csv` para uso nas análises.
+- **Verificação:** a base possui 509 linhas e 11 colunas, sem valores nulos e sem linhas duplicadas.
+- **Padronização:** as colunas de texto (categoria, produto, gênero do produto, forma de pagamento e cliente cadastrado) foram convertidas para letras maiúsculas.
+- **Transformação:** da coluna `data` criamos as colunas dia, mês, ano e horário, para facilitar as análises por período.
+- **Arquivo tratado:** os dados tratados foram salvos em `dados/loja_roupas_tratado_limpo.csv`. A base original continua sem alterações em `dados/loja_roupas.csv`.
 
 ---
 
-## 4. Respostas e conclusões
+## 4. Respostas
 
-### 📌 Pergunta 1 — Faturamento e Ticket Médio
-- O faturamento total e o ticket médio foram calculados somando todos os valores de venda e dividindo pelo número total de transações. Esses números são fundamentais para saber o tamanho do negócio e definir metas de crescimento.
+### Pergunta 1 — Categorias e produtos
+A categoria Vestidos é a que mais fatura (R$ 31.464,90, cerca de 41% do total), seguida de Calças (R$ 23.153,82, cerca de 30%). Camisas fica em terceiro (20%) e Acessórios em último (9%). Os três produtos que mais faturam são vestidos: Vestido Estampado, Vestido Casual e Vestido Longo.
 
-### 📌 Pergunta 2 — Categorias e Produtos
-- As categorias Camisas e Calças lideraram o faturamento. Entre os produtos, Camisa Polo e Calça Jeans apareceram como os mais vendidos. Essa informação ajuda a loja a manter sempre esses itens bem abastecidos e em destaque.
+### Pergunta 2 — Evolução mensal
 
-### 📌 Pergunta 3 — Evolução Mensal
-- As vendas mostraram uma tendência de crescimento de março a junho. Cada mês foi analisado separadamente, contando quantas vendas aconteceram e quanto foi faturado. Isso mostra quais períodos precisam de mais atenção.
+| Mês | Faturamento | Vendas |
+|-----|-------------|--------|
+| Março | R$ 22.617,76 | 148 |
+| Abril | R$ 20.740,90 | 136 |
+| Maio | R$ 20.331,23 | 125 |
+| Junho (até o dia 20) | R$ 13.659,57 | 100 |
 
-### 📌 Pergunta 4 — Horários de Maior Movimento
-- Os horários com mais vendas foram entre as 14h e 20h. Com essa informação, a loja pode escalonar os funcionários para ter mais pessoas atendendo nesses horários de pico, melhorando a experiência de compra.
+As vendas caíram de março a maio. Junho está incompleto na base, então não dá para comparar direto com os outros meses.
 
-### 📌 Pergunta 5 — Teste de Hipótese: Clientes Cadastrados Gastam Mais?
+### Pergunta 3 — Teste de hipótese: clientes cadastrados têm ticket médio diferente?
 
-> **Hipótese Nula (H₀):** Não há diferença significativa entre o ticket médio de cadastrados e não cadastrados.
-> **Hipótese Alternativa (H₁):** Clientes cadastrados possuem ticket médio maior.
-> **Nível de significância:** 5% (α = 0,05)
+- **Hipótese nula (H0):** o ticket médio é igual para clientes cadastrados e não cadastrados.
+- **Hipótese alternativa (H1):** o ticket médio é diferente entre os dois grupos.
+- **Nível de significância:** 5% (0,05).
+- **Teste usado:** teste t para duas amostras independentes.
 
-- Utilizamos o **teste t de Student** para comparar os dois grupos.
-- Se o **valor-p < 0,05**, a diferença é estatisticamente significativa — ou seja, não é por acaso.
-- **Resultado:** A análise mostra que clientes cadastrados tendem a gastar mais por compra, indicando que vale a pena incentivar o cadastro dos clientes da loja.
+| Grupo | Vendas | Ticket médio |
+|-------|--------|--------------|
+| Cadastrados | 164 | R$ 165,76 |
+| Não cadastrados | 345 | R$ 145,41 |
 
----
-
-## 💡 Principais Conclusões
-
-1. As categorias Camisas e Calças são as maiores geradoras de receita da loja.
-2. Os horários de maior movimento são no período da tarde e início da noite.
-3. As vendas apresentaram crescimento ao longo dos meses analisados.
-4. Existe indicação de que clientes cadastrados gastam mais — o que reforça a importância de manter e ampliar o cadastro de clientes.
+**Resultado:** o valor-p foi de 0,0714, maior que 0,05, então não rejeitamos a hipótese nula. Os clientes cadastrados gastaram em média R$ 20,35 a mais por venda, mas essa diferença não é estatisticamente significativa, ou seja, pode ter acontecido por acaso.
 
 ---
 
-## 🤔 Reflexão
+## Principais conclusões
+
+1. Vestidos e Calças representam juntas cerca de 71% do faturamento da loja.
+2. As vendas caíram de março (148 vendas) para maio (125 vendas).
+3. O faturamento total foi de R$ 77.349,46, com ticket médio de R$ 151,96 e mediana de R$ 129,06.
+4. Com esses dados, não dá para afirmar que clientes cadastrados gastam mais (valor-p = 0,0714).
+
+---
+
+## Reflexão
 
 **O que ficou mais fácil em Python do que em planilhas?**
-- Carregar e verificar se existem dados faltantes em segundos, sem precisar conferir linha por linha.
-- Criar automaticamente colunas com dia, mês e horário a partir de uma única coluna de data.
-- Gerar gráficos profissionais para visualizar os resultados de forma clara.
-- Fazer um teste de hipótese com um único comando — algo que seria muito complexo de fazer manualmente em uma planilha.
+- Conferir se a base tinha valores nulos e duplicados com uma linha de código.
+- Criar as colunas de dia, mês, ano e horário a partir da coluna de data.
+- Agrupar os dados por categoria, produto e mês com o `groupby`.
+- Fazer o teste de hipótese com um comando, o que seria bem difícil de fazer na planilha.
+- Rodar tudo de novo do início ao fim sem precisar refazer nada na mão.
 
 **Como a equipe dividiu o trabalho?**
-- Um membro organizou a base de dados e fez a limpeza.
-- Outro estruturou as perguntas e as explicações de cada etapa.
-- Outro revisou o notebook e escreveu as conclusões no README.
-
-Cada um contribuiu com uma parte, e juntos conseguimos entregar uma análise completa! ✅
+- **Arthur Sousa** — responsável pelo carregamento e pela preparação dos dados.
+- **Suene Michelle** — responsável pelas análises das Perguntas 1 e 2.
+- **Carlos Junior** — responsável pelo teste de hipótese e pelas conclusões.
 
 ---
 
-> 📂 **Arquivos do projeto:**
-> - `data/loja_roupas.csv` — Base original
-> - `data/loja_roupas_tratado_limpo.csv` — Base tratada
-> - `desafio_loja_roupas.ipynb` — Notebook com a análise completa
+## Arquivos do projeto
 
+- `dados/loja_roupas.csv` — base original, sem alterações
+- `dados/loja_roupas_tratado_limpo.csv` — base tratada
+- `desafio_loja_roupas.ipynb` — notebook com a análise completa
+- `requirements.txt` — bibliotecas necessárias para rodar o notebook
+
+## Como rodar
+
+1. Instale as bibliotecas: `pip install -r requirements.txt`
+2. Abra o notebook `desafio_loja_roupas.ipynb` e use a opção "Reiniciar e executar tudo".
+
+O notebook precisa estar na mesma pasta que a pasta `dados/`.
